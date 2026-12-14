@@ -154,13 +154,14 @@
   maintenance: {by: メーカー, condition: 未記入, effort: 未記入}
   renewal: 2027〜2028年度の計算機の更新は、まず画面だけで、Local Controller は含まない（聞き取り2026-11-19 問10）。正式に組み込まれると、指示書に SET YKSP などが加わる（聞き取り2026-11-19 問4）。YATSUGATAKE の最終版の連携ソフトウェア（YKSP-LC）が、新しい Local Controller として COSMOS のマネージャーにつながる予定（聞き取り2026-11-18 問6）
   owner_role: 計算機グループ
-  maintainers: 未記入
+  maintainers: 0
   repos:
     - {name: nro45-interfaces, url: https://github.com/nobeyama-radio-observatory/nro45-interfaces}
   sources:
     - 役割（マネージャーから装置ごとの命令を受けて装置を制御し、エラーを返し、観測時系列データ（ロギング）を書く）：YATSUGATAKE-NRO45-sam45compat の docs/cosmos/observation-flow.md の2、3、4
     - 指示書に現れる装置名（ANT、RXT、IFATT、SYNTHE、SAM45、MRG、MMC）：nro45-interfaces の observation-script/v1.md
     - 保守の担い手の種類（外部に発注）、装置ごとにあり担当が変わりうること：聞き取り2026-11-19 問3
+    - 担い手の数（保守は外注）：聞き取り2026-12-14 問1
   note: >-
     アンテナ、受信機と IF 系、可変減衰器、シンセサイザ、分光計（SAM45）など、装置ごとにある。共通の規格で作られている（observation-flow.md の2）。
     装置ごとにあり、装置ごとに担当が変わりうる（聞き取り2026-11-19 問3）。装置ごとの資産に分けるのは、装置ごとの担当と保守の状況が分かったときに行う。
@@ -177,11 +178,12 @@
     解析ソフトが CASA に移るときに、変える必要がある。CASA に移った後の新しいマージは、担当者をつけて内製にする予定（聞き取り2026-11-19 問3）。
     観測時系列データの仕様が変わらなければ、装置が変わってもそのまま動く（同）
   owner_role: 計算機グループ
-  maintainers: 未記入
+  maintainers: 0
   repos:
     - {name: nro45-interfaces, url: https://github.com/nobeyama-radio-observatory/nro45-interfaces}
   sources:
     - 役割（観測の終了時にマネージャーが起動し、各装置の観測時系列データを読んで、観測ごとに1つの観測生データを作る。観測者はスクリプトにアクセスできない）：YATSUGATAKE-NRO45-sam45compat の docs/cosmos/observation-flow.md の6
     - YKSP の観測生データも、このマージで作る：YATSUGATAKE-NRO45-sam45compat の docs/plan.md の5
     - 保守の担い手の種類（外部に発注）、更新の見込み：聞き取り2026-11-19 問3
-  note: 観測生データは解析ソフトと整合させている（聞き取り2026-11-19 問3）。指示書では装置名 MRG で設定する（nro45-interfaces の observation-script/v1.md）。観測生データの形式の記述は、断片も見つかっていない（nro-45m-control の docs/interfaces.md の④）
+    - 担い手の数（保守は外注）、形式の記述の公開：聞き取り2026-12-14 問1、問2
+  note: 観測生データは解析ソフトと整合させている（聞き取り2026-11-19 問3）。指示書では装置名 MRG で設定する（nro45-interfaces の observation-script/v1.md）。観測生データの形式の記述は、断片も見つかっていない（nro-45m-control の docs/interfaces.md の④）。記述は準備中で、文書や構造体のファイルから抜き出した内容は公開してよい（聞き取り2026-12-14 問2）
